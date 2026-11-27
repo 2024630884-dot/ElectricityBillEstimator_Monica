@@ -1,7 +1,5 @@
 package com.example.electricitybillestimator;
 
-
-
 import android.content.Intent;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
@@ -72,36 +70,13 @@ public class MainActivity extends AppCompatActivity {
             }
 
             double total = 0;
-
-            if (unit > 0) {
-                double block1 = Math.min(unit, 200) * 0.218;
-                if (unit <= 200) {
-                    total += Math.floor(block1);
-                } else {
-                    total += Math.floor(200 * 0.218);
-                }
-            }
-
-            if (unit > 200) {
-                double block2 = Math.min(unit - 200, 100) * 0.334;
-                total += Math.round(block2 * 100.0) / 100.0;
-            }
-
-            if (unit > 300) {
-                double block3 = Math.min(unit - 300, 300) * 0.516;
-                total += Math.round(block3 * 100.0) / 100.0;
-            }
-
-            if (unit > 600) {
-                double block4 = Math.min(unit - 600, 400) * 0.546;
-                total += Math.round(block4 * 100.0) / 100.0;
-            }
-
-            total = Math.round(total * 100.0) / 100.0;
+            if (unit > 0)   total += Math.min(unit, 200) * 0.218;
+            if (unit > 200) total += Math.min(unit - 200, 100) * 0.334;
+            if (unit > 300) total += Math.min(unit - 300, 300) * 0.516;
+            if (unit > 600) total += Math.min(unit - 600, 400) * 0.546;
 
             double rebate = seekBarRebate.getProgress();
             double finalCost = total - (total * rebate / 100.0);
-            finalCost = Math.round(finalCost * 100.0) / 100.0;
 
             textTotalCharges.setText(String.format("Total Charges: RM %.2f", total));
             textFinalCost.setText(String.format("Final Cost: RM %.2f", finalCost));
@@ -116,4 +91,4 @@ public class MainActivity extends AppCompatActivity {
         buttonViewBills.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, ListBillActivity.class)));
         buttonAbout.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, AboutActivity.class)));
     }
-}
+}}
