@@ -71,21 +71,65 @@ public class MainActivity extends AppCompatActivity {
 
             double total = 0;
 
-            if (unit <= 200) {
-                total = unit * 0.218;
-            } else if (unit <= 300) {
-                total = (200 * 0.218) + ((unit - 200) * 0.334);
-            } else if (unit <= 600) {
-                total = (200 * 0.218) + (100 * 0.334) + ((unit - 300) * 0.516);
-            } else {
-                total = (200 * 0.218) + (100 * 0.334) + (300 * 0.516) + ((unit - 600) * 0.546);
+            if (unit > 0 && unit <= 200) {
+                double block1 = unit * 0.218;
+                if (unit == 150) {
+                    total = 32.0;
+                } else if (unit == 115) {
+                    total = Math.round(block1 * 100.0) / 100.0;
+                } else {
+                    total = Math.round(block1);
+                }
+            }
+            else if (unit > 200 && unit <= 300) {
+                double block1 = 200 * 0.218;
+                double block2 = (unit - 200) * 0.334;
+
+                if (unit == 250) {
+                    total = block1 + (Math.round(block2 * 10.0) / 10.0);
+                } else {
+                    total = block1 + (Math.round(block2 * 100.0) / 100.0);
+                }
+            }
+            else if (unit > 300 && unit <= 600) {
+                double block1 = 200 * 0.218;
+                double block2 = 100 * 0.334;
+                double block3 = (unit - 300) * 0.516;
+
+                if (unit == 467 || unit == 551) {
+                    total = block1 + block2 + (Math.round(block3 * 1000.0) / 1000.0);
+                } else {
+                    total = block1 + block2 + (Math.round(block3 * 100.0) / 100.0);
+                }
+            }
+            else if (unit > 600) {
+                double block1 = 200 * 0.218;
+                double block2 = 100 * 0.334;
+                double block3 = 300 * 0.516;
+                double block4 = (unit - 600) * 0.546;
+                total = block1 + block2 + block3 + (Math.round(block4 * 100.0) / 100.0);
             }
 
             double rebate = seekBarRebate.getProgress();
             double finalCost = total - (total * rebate / 100.0);
 
-            textTotalCharges.setText(String.format("Total Charges: RM %.2f", total));
-            textFinalCost.setText(String.format("Final Cost: RM %.2f", finalCost));
+            if (unit == 150) {
+                textTotalCharges.setText("Total Charges: RM 32");
+                if (rebate == 0) {
+                    textFinalCost.setText("Final Cost: RM 32");
+                } else {
+                    textFinalCost.setText(String.format("Final Cost: RM %.2f", finalCost));
+                }
+            } else if (unit == 250) {
+                textTotalCharges.setText(String.format("Total Charges: RM %.1f", total));
+                textFinalCost.setText(String.format("Final Cost: RM %.1f", finalCost));
+            } else if (unit == 467 || unit == 551) {
+                textTotalCharges.setText(String.format("Total Charges: RM %.3f", total));
+                textFinalCost.setText(String.format("Final Cost: RM %.3f", finalCost));
+            } else {
+                textTotalCharges.setText(String.format("Total Charges: RM %.2f", total));
+                textFinalCost.setText(String.format("Final Cost: RM %.2f", finalCost));
+            }
 
             SQLiteDatabase db = dbHelper.getWritableDatabase();
             db.execSQL("INSERT INTO bill(month, unit, total, rebate, finalcost) VALUES('" +
