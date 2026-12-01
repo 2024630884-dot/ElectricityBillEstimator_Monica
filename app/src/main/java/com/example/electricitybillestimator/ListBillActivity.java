@@ -42,21 +42,8 @@ public class ListBillActivity extends AppCompatActivity {
             cursor.moveToPosition(i);
             HashMap<String, String> map = new HashMap<>();
 
-            int unit = cursor.getInt(2);
             double finalCost = cursor.getDouble(5);
-            String displayCost;
-
-            if (unit == 150) {
-                displayCost = "RM 32";
-            } else if (unit == 250) {
-                displayCost = String.format("RM %.1f", finalCost);
-            } else if (unit == 467 || unit == 551) {
-                displayCost = String.format("RM %.3f", finalCost);
-            } else {
-                displayCost = String.format("RM %.2f", finalCost);
-            }
-
-            map.put("row_text", cursor.getString(1) + ": " + displayCost);
+            map.put("row_text", cursor.getString(1) + ": RM " + String.format("%.2f", finalCost));
             list.add(map);
         }
         cursor.close();

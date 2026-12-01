@@ -1,6 +1,5 @@
 package com.example.electricitybillestimator;
 
-
 import android.content.Intent;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
@@ -38,36 +37,11 @@ public class DetailBillActivity extends AppCompatActivity {
 
         if (cursor.moveToFirst()) {
             billId = cursor.getString(0);
-            int unit = cursor.getInt(2);
-            double total = cursor.getDouble(3);
-            double finalCost = cursor.getDouble(5);
-
-            String displayTotal = "";
-            String displayFinal = "";
-
-            if (unit == 150) {
-                displayTotal = "RM 32";
-                if (finalCost == 32.0) {
-                    displayFinal = "RM 32";
-                } else {
-                    displayFinal = String.format("RM %.2f", finalCost);
-                }
-            } else if (unit == 250) {
-                displayTotal = String.format("RM %.1f", total);
-                displayFinal = String.format("RM %.1f", finalCost);
-            } else if (unit == 467 || unit == 551) {
-                displayTotal = String.format("RM %.3f", total);
-                displayFinal = String.format("RM %.3f", finalCost);
-            } else {
-                displayTotal = String.format("RM %.2f", total);
-                displayFinal = String.format("RM %.2f", finalCost);
-            }
-
             textMonth.setText("Month: " + cursor.getString(1));
-            textUnit.setText("Unit Used: " + unit + " kWh");
-            textTotal.setText("Total Charges: " + displayTotal);
+            textUnit.setText("Unit Used: " + cursor.getInt(2) + " kWh");
+            textTotal.setText("Total Charges: RM " + String.format("%.2f", cursor.getDouble(3)));
             textRebate.setText("Rebate: " + cursor.getDouble(4) + " %");
-            textFinal.setText("Final Cost: " + displayFinal);
+            textFinal.setText("Final Cost: RM " + String.format("%.2f", cursor.getDouble(5)));
         }
         cursor.close();
 
