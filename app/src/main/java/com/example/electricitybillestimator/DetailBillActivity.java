@@ -13,7 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 public class DetailBillActivity extends AppCompatActivity {
     DataHelper dbHelper;
     TextView textMonth, textUnit, textTotal, textRebate, textFinal;
-    Button btnEdit, btnDelete;
+    Button btnEdit, btnDelete, btnBack;
     String billId;
 
     @Override
@@ -29,6 +29,7 @@ public class DetailBillActivity extends AppCompatActivity {
         textFinal = findViewById(R.id.detailFinal);
         btnEdit = findViewById(R.id.buttonEdit);
         btnDelete = findViewById(R.id.buttonDelete);
+        btnBack = findViewById(R.id.buttonBackDetail);
 
         int position = getIntent().getIntExtra("position", 0);
 
@@ -63,6 +64,10 @@ public class DetailBillActivity extends AppCompatActivity {
                         finish();
                     })
                     .setNegativeButton("No", null).show();
+        });
+
+        btnBack.setOnClickListener(v -> {
+            finish();
         });
     }
 }

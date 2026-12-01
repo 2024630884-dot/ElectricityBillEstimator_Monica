@@ -1,10 +1,10 @@
 package com.example.electricitybillestimator;
 
-
 import android.content.Intent;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
+import android.widget.Button;
 import android.widget.ListView;
 import android.widget.SimpleAdapter;
 import androidx.appcompat.app.AppCompatActivity;
@@ -22,6 +22,7 @@ public class ListBillActivity extends AppCompatActivity {
 
         dbHelper = new DataHelper(this);
         listView = findViewById(R.id.listViewBills);
+        Button buttonBack = findViewById(R.id.buttonBackList);
 
         loadData();
 
@@ -29,6 +30,10 @@ public class ListBillActivity extends AppCompatActivity {
             Intent intent = new Intent(ListBillActivity.this, DetailBillActivity.class);
             intent.putExtra("position", position);
             startActivity(intent);
+        });
+
+        buttonBack.setOnClickListener(v -> {
+            finish();
         });
     }
 
